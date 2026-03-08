@@ -3,510 +3,1066 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PKM 超詳細図解ガイド｜初心者から中級者まで「第二の脳」を本気で育てる方法（2026年版）</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <title>PKM完全ガイド - 個人のナレッジマネジメント図解</title>
     <style>
-        body { font-family: 'Noto Sans JP', system-ui, sans-serif; }
-        :root { --primary: 16 185 129; --accent: 59 130 246; }
-        .section-header::after {
-            content: ''; position: absolute; bottom: -10px; left: 0; width: 80px; height: 5px;
-            background: rgb(var(--primary)); border-radius: 9999px;
+        :root {
+            --primary-blue: #667eea;
+            --primary-purple: #764ba2;
+            --capture-red: #FF6B6B;
+            --organize-green: #4ECDC4;
+            --distill-yellow: #FFE66D;
+            --express-navy: #1A535C;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            --hover-shadow: 0 12px 35px rgba(102, 126, 234, 0.3);
         }
-        .note-card { transition: all 0.4s ease; }
-        .note-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4); }
-        .graph-node { transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: pointer; }
-        .graph-node:hover { transform: scale(1.3) rotate(5deg); filter: brightness(1.15); }
-        .arrow-line { stroke-dasharray: 12 8; animation: dash 4s linear infinite; }
-        @keyframes dash { to { stroke-dashoffset: -40; } }
-        .tip-box { background: rgba(16,185,129,0.08); border-left: 5px solid rgb(var(--primary)); }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: var(--bg-gradient);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        /* ヘッダー */
+        .header {
+            background: var(--bg-gradient);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* メインコンテンツ */
+        .content {
+            padding: 60px 40px;
+        }
+
+        .section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            color: var(--primary-blue);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid var(--primary-blue);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--primary-purple);
+        }
+
+        .intro-text {
+            font-size: 1.2em;
+            line-height: 2;
+            color: #555;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9ff;
+            border-left: 6px solid var(--primary-blue);
+            border-radius: 8px;
+        }
+
+        /* 統計カード */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: var(--bg-gradient);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        /* 知識の階層図 */
+        .knowledge-pyramid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .pyramid-level {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            border-left: 6px solid var(--primary-blue);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pyramid-level:hover {
+            transform: translateX(10px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .level-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .level-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .level-title {
+            font-size: 1.6em;
+            color: var(--primary-blue);
+        }
+
+        .level-description {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .level-example {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 8px;
+            font-style: italic;
+            color: #555;
+            border-left: 3px solid var(--primary-purple);
+        }
+
+        /* CODEプロセス図 */
+        .code-process {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .code-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            border-top: 8px solid transparent;
+        }
+
+        .code-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .code-card.capture { border-top-color: var(--capture-red); }
+        .code-card.organize { border-top-color: var(--organize-green); }
+        .code-card.distill { border-top-color: var(--distill-yellow); }
+        .code-card.express { border-top-color: var(--express-navy); }
+
+        .code-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .code-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .code-card.capture .code-title { color: var(--capture-red); }
+        .code-card.organize .code-title { color: var(--organize-green); }
+        .code-card.distill .code-title { color: #d4b606; }
+        .code-card.express .code-title { color: var(--express-navy); }
+
+        .code-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .example-box {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px dashed #ddd;
+        }
+
+        .example-title {
+            font-weight: bold;
+            font-size: 0.9em;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .example-list {
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        /* ワークフロー図 */
+        .workflow {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .workflow::before {
+            content: '';
+            position: absolute;
+            left: 40px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--bg-gradient);
+            z-index: 1;
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: flex-start;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .workflow-step:hover {
+            transform: scale(1.02);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-right: 25px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .step-content h3 {
+            color: var(--primary-blue);
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .step-content p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* ツール比較表 */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .tool-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--primary-blue);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .tool-card h3 {
+            font-size: 1.8em;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .tool-features {
+            margin: 20px 0;
+        }
+
+        .feature-item {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-item::before {
+            content: '✓';
+            color: var(--primary-blue);
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        /* 実装タイムライン */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+            margin: 40px 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--bg-gradient);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            box-shadow: var(--hover-shadow);
+        }
+
+        .timeline-content h4 {
+            color: var(--primary-blue);
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--primary-blue);
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--primary-blue);
+            z-index: 10;
+        }
+
+        /* ベストプラクティス */
+        .best-practices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .practice-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            border-top: 5px solid var(--primary-blue);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .practice-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .practice-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .practice-card h4 {
+            color: var(--primary-blue);
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        /* Tips セクション */
+        .tips-section {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe0b2 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border: 3px solid #ff9800;
+        }
+
+        .tips-section h3 {
+            color: #e65100;
+            font-size: 2em;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+        }
+
+        .tips-section h3::before {
+            content: '💡';
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+
+        .tip-item {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #ff9800;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .tip-item strong {
+            color: #e65100;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        /* アクションカード */
+        .action-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .action-card {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border: 3px solid #00acc1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 172, 193, 0.3);
+        }
+
+        .action-card h4 {
+            color: #006064;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        /* フッター */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .section-title {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .timeline-item {
+                flex-direction: column !important;
+            }
+            
+            .timeline-content {
+                width: 100%;
+                margin: 20px 0;
+            }
+            
+            .timeline-line {
+                left: 20px;
+            }
+            
+            .timeline-dot {
+                left: 20px;
+            }
+            
+            .workflow::before {
+                display: none;
+            }
+        }
     </style>
 </head>
-<body class="bg-zinc-950 text-zinc-200 min-h-screen">
-
-    <!-- 固定ナビ -->
-    <nav class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur-lg border-b border-zinc-800 shadow-xl">
-        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <div class="w-12 h-12 bg-gradient-to-br from-emerald-600 to-teal-600 rounded-2xl flex items-center justify-center text-3xl shadow-lg">🧠</div>
-                <span class="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-teal-300">PKM完全攻略</span>
-            </div>
-            <div class="flex flex-wrap gap-5 md:gap-8 text-sm font-medium">
-                <a href="#top" class="hover:text-emerald-400 transition">TOP</a>
-                <a href="#what" class="hover:text-emerald-400 transition">PKMとは</a>
-                <a href="#why" class="hover:text-emerald-400 transition">なぜ今必要？</a>
-                <a href="#code" class="hover:text-emerald-400 transition">CODE詳細</a>
-                <a href="#para" class="hover:text-emerald-400 transition">PARA完全解説</a>
-                <a href="#graph" class="hover:text-emerald-400 transition">リンクの魔法</a>
-                <a href="#tools" class="hover:text-emerald-400 transition">ツール比較</a>
-                <a href="#start" class="hover:text-emerald-400 transition">30日チャレンジ</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- ヒーロー -->
-    <section id="top" class="min-h-screen flex items-center bg-gradient-to-br from-emerald-950 via-black to-blue-950 pt-24 pb-20">
-        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
-            <div class="space-y-12">
-                <div class="inline-flex items-center gap-3 px-6 py-3 bg-emerald-900/40 rounded-full text-emerald-300 font-medium">
-                    <i class="fa-solid fa-seedling animate-pulse"></i> 2026年最新・初心者〜中級者向け
-                </div>
-                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-emerald-200 to-teal-200">
-                    頭の中の混沌を<br>「第二の脳」に変える<br>究極のPKMガイド
-                </h1>
-                <p class="text-xl md:text-2xl text-zinc-300 leading-relaxed">
-                    情報過多の時代に埋もれない。<br>
-                    忘れない。つながらない。生み出せない。<br>
-                    → すべてを解決する「知識の庭」を一緒に育てましょう。
-                </p>
-                <div class="flex flex-wrap gap-6">
-                    <a href="#code" class="px-10 py-6 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 rounded-full font-bold text-lg shadow-xl transition transform hover:scale-105 flex items-center gap-3">
-                        <i class="fa-solid fa-code-branch"></i> CODEの全貌を見る
-                    </a>
-                    <a href="#start" class="px-10 py-6 border-2 border-emerald-500 hover:bg-emerald-950 rounded-full font-bold transition transform hover:scale-105">
-                        今日から30日チャレンジ
-                    </a>
-                </div>
-            </div>
-
-            <div class="relative hidden md:block">
-                <svg width="100%" height="500" viewBox="0 0 600 500" class="drop-shadow-2xl">
-                    <!-- 脳のシルエット -->
-                    <path d="M300 100 Q180 50 100 180 Q50 300 150 420 Q300 480 450 420 Q550 300 500 180 Q420 50 300 100" fill="none" stroke="#10b981" stroke-width="40" stroke-linecap="round" opacity="0.3"/>
-                    <!-- 中央ハブ -->
-                    <circle cx="300" cy="250" r="90" fill="#0ea5e9" fill-opacity="0.2"/>
-                    <circle cx="300" cy="250" r="60" fill="#67e8f9" fill-opacity="0.3"/>
-                    <text x="300" y="265" fill="white" font-size="32" font-weight="bold" text-anchor="middle">第二の脳</text>
-                    <!-- 入力ノート -->
-                    <rect x="80" y="380" width="110" height="120" rx="16" fill="#e2e8f0" opacity="0.85"/>
-                    <text x="135" y="440" fill="#0f172a" font-size="60" text-anchor="middle">📥</text>
-                    <!-- リンク矢印複数 -->
-                    <path d="M190 440 Q260 340 300 280" fill="none" stroke="#67e8f9" stroke-width="18" stroke-linecap="round"/>
-                    <path d="M300 280 Q380 220 480 180" fill="none" stroke="#a5f3fc" stroke-width="12" stroke-dasharray="10 6"/>
-                    <!-- 小さなノード -->
-                    <circle cx="480" cy="180" r="40" fill="#eab308" opacity="0.7"/>
-                    <text x="480" y="190" fill="#1e293b" font-size="18" text-anchor="middle">アイデア</text>
-                </svg>
-            </div>
-        </div>
-    </section>
-
-    <!-- PKMとは？（詳細拡張） -->
-    <section id="what" class="py-28 bg-zinc-900">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="text-center mb-20">
-                <div class="inline-block px-8 py-3 bg-emerald-900/60 text-emerald-300 rounded-full text-lg font-medium mb-6">基礎から徹底理解</div>
-                <h2 class="section-header text-6xl font-extrabold mb-8">PKMって何？本当に必要なの？</h2>
-                <p class="text-2xl text-zinc-300 max-w-4xl mx-auto leading-relaxed">
-                    Personal Knowledge Management（個人知識管理）<br>
-                    → <span class="text-emerald-400 font-bold">「自分の頭の外に、拡張されたもう一つの脳を作る」</span>こと
-                </p>
-            </div>
-
-            <div class="grid md:grid-cols-12 gap-12">
-                <!-- Before / After 拡張 -->
-                <div class="md:col-span-5 bg-zinc-800/80 rounded-3xl p-12 border border-red-900/40">
-                    <div class="text-7xl mb-8">🌪️</div>
-                    <h3 class="text-4xl font-bold text-red-300 mb-6">PKMを始める前の状態</h3>
-                    <ul class="space-y-8 text-lg text-zinc-300">
-                        <li class="flex gap-6 items-start"><i class="fa-solid fa-triangle-exclamation text-red-400 text-3xl mt-1"></i><div>「あの面白い記事…どこに保存したっけ？」を毎日思う</div></li>
-                        <li class="flex gap-6 items-start"><i class="fa-solid fa-triangle-exclamation text-red-400 text-3xl mt-1"></i><div>本を読み終えた後、1週間で80%忘れる</div></li>
-                        <li class="flex gap-6 items-start"><i class="fa-solid fa-triangle-exclamation text-red-400 text-3xl mt-1"></i><div>アイデアが浮かんでも「あとで」と思って消滅</div></li>
-                        <li class="flex gap-6 items-start"><i class="fa-solid fa-triangle-exclamation text-red-400 text-3xl mt-1"></i><div>過去の自分と今の自分が同じ失敗を繰り返す</div></li>
-                        <li class="flex gap-6 items-start"><i class="fa-solid fa-triangle-exclamation text-red-400 text-3xl mt-1"></i><div>知識が断片化して、新しい発想がつながらない</div></li>
-                    </ul>
-                </div>
-
-                <div class="md:col-span-2 flex items-center justify-center text-8xl text-emerald-500 rotate-90 md:rotate-0">→</div>
-
-                <div class="md:col-span-5 bg-gradient-to-br from-emerald-950 to-teal-950 rounded-3xl p-12 border border-emerald-800">
-                    <div class="text-7xl mb-8">🌳</div>
-                    <h3 class="text-4xl font-bold text-emerald-300 mb-6">PKMを育てた後の世界</h3>
-                    <div class="space-y-8 text-lg">
-                        <div class="flex gap-6 items-start"><i class="fa-solid fa-check-double text-emerald-400 text-3xl mt-1"></i><div>欲しい知識が数秒で出てくる（検索 or グラフ）</div></li>
-                        <li class="flex gap-6 items-start"><i class="fa-solid fa-check-double text-emerald-400 text-3xl mt-1"></i><div>過去のメモが勝手に新しいアイデアを生む</div></li>
-                        <li class="flex gap-6 items-start"><i class="fa-solid fa-check-double text-emerald-400 text-3xl mt-1"></i><div>読書・学習の定着率が2〜3倍になる</div></li>
-                        <li class="flex gap-6 items-start"><i class="fa-solid fa-check-double text-emerald-400 text-3xl mt-1"></i><div>アウトプット（記事・企画・プレゼン）が劇的に速くなる</div></li>
-                        <li class="flex gap-6 items-start"><i class="fa-solid fa-check-double text-emerald-400 text-3xl mt-1"></i><div>「自分だけのデジタルガーデン」が育ち、人生の資産になる</div></li>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-20 bg-zinc-800/60 rounded-3xl p-12 tip-box">
-                <h3 class="text-3xl font-bold text-emerald-300 mb-6 flex items-center gap-4"><i class="fa-solid fa-lightbulb"></i> 初心者が最初に勘違いしやすいポイント</h3>
-                <ul class="space-y-6 text-lg">
-                    <li>× 「全部を完璧に整理しなきゃ」 → ○ 最初は「とりあえず入れる」だけでOK</li>
-                    <li>× 「ツールを決めなきゃ進められない」 → ○ まずはスマホのメモアプリでも始められる</li>
-                    <li>× 「毎日大量に書かなきゃ」 → ○ 1日1〜3個の質の高いメモで十分</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- なぜ今必要？（情報量増強） -->
-    <section id="why" class="py-28 bg-black">
-        <div class="max-w-6xl mx-auto px-6">
-            <h2 class="text-6xl font-extrabold text-center mb-20 leading-tight">2026年の今、なぜPKMが「必須スキル」なのか</h2>
-
-            <div class="grid md:grid-cols-2 gap-16">
-                <div class="space-y-12">
-                    <div class="bg-zinc-900 rounded-3xl p-10 border border-zinc-700">
-                        <div class="text-7xl mb-8">📈</div>
-                        <h3 class="text-4xl font-bold mb-6">情報量の爆発</h3>
-                        <p class="text-lg text-zinc-300">
-                            1日で新聞100年分以上の情報が生成されている（2025推定値）。<br>
-                            ChatGPT・Gemini・Claude・PerplexityなどのAIが毎日新しい知識を生み、<br>
-                            人間の脳の容量（ワーキングメモリ約7±2項目）はもう限界。
-                        </p>
-                    </div>
-
-                    <div class="bg-zinc-900 rounded-3xl p-10 border border-zinc-700">
-                        <div class="text-7xl mb-8">🧠</div>
-                        <h3 class="text-4xl font-bold mb-6">忘却曲線が加速</h3>
-                        <p class="text-lg text-zinc-300">
-                            Ebbinghausの忘却曲線：1日で約70%忘れる。<br>
-                            現代は通知・マルチタスクでさらに加速 → 学んだことの90%が1ヶ月で消える人も。
-                        </p>
-                    </div>
-                </div>
-
-                <div class="bg-gradient-to-br from-emerald-950 to-teal-950 rounded-3xl p-12 border border-emerald-800">
-                    <h3 class="text-4xl font-bold text-emerald-300 mb-10 text-center">PKM実践者が得ている「現実的なメリット」</h3>
-                    <div class="space-y-10 text-lg">
-                        <div class="flex gap-8 items-start"><div class="text-6xl">⚡</div><div>検索時間が1/10以下に（「あの話どこだっけ？」がほぼゼロ）</div></div>
-                        <div class="flex gap-8 items-start"><div class="text-6xl">🌟</div><div>リンクを辿るだけで「新しいアイデア」が自然発生（創造性の爆発）</div></div>
-                        <div class="flex gap-8 items-start"><div class="text-6xl">📊</div><div>ブログ・YouTube・企画書・勉強のアウトプット速度が2〜5倍に</div></div>
-                        <div class="flex gap-8 items-start"><div class="text-6xl">🛡️</div><div>知識が「資産」化 → 転職・副業・起業時の圧倒的アドバンテージ</div></div>
-                        <div class="flex gap-8 items-start"><div class="text-6xl">🌱</div><div>5年後、10年後の自分が「過去の自分に感謝」する状態になる</div></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CODE 詳細拡張 -->
-    <section id="code" class="py-28 bg-zinc-900">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="text-center mb-20">
-                <div class="text-7xl font-black tracking-widest text-emerald-400 mb-6">C O D E</div>
-                <h2 class="text-6xl font-extrabold mb-8">Tiago ForteのCODEメソッド完全攻略</h2>
-                <p class="text-2xl text-zinc-300">Capture → Organize → Distill → Express の4ステップ。<br>これを回すだけで知識が「生きて」成長し続ける</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
-                <!-- Capture -->
-                <div class="bg-zinc-800 rounded-3xl p-10 hover:bg-zinc-700/80 transition group">
-                    <div class="text-8xl mb-8 group-hover:rotate-12 transition">📥</div>
-                    <h3 class="text-4xl font-bold text-emerald-400 mb-6">1. Capture（収集）</h3>
-                    <p class="text-lg mb-6">「あとで読む」「いいねと思った瞬間」を逃さない</p>
-                    <div class="space-y-6 text-base">
-                        <div class="tip-box p-6 rounded-2xl">
-                            <strong>黄金ルール</strong><br>
-                            考える前にまず入れる（判断は後で）
-                        </div>
-                        <ul class="space-y-4">
-                            <li>• スマホのボイスメモで会話録音 → 後で文字起こし</li>
-                            <li>• Webクリッパーで記事丸ごと保存</li>
-                            <li>• 本のキラーフレーズだけスクショ＋一言コメント</li>
-                            <li>• 突然のアイデアは「5秒以内にメモ」</li>
-                        </ul>
-                        <p class="text-sm text-zinc-400 mt-6">失敗例：完璧なメモにしようとして結局書かない</p>
-                    </div>
-                </div>
-
-                <!-- Organize -->
-                <div class="bg-zinc-800 rounded-3xl p-10 hover:bg-zinc-700/80 transition group relative">
-                    <div class="absolute -top-5 right-8 bg-amber-600 text-white px-6 py-2 rounded-full font-bold text-sm">PARAここで使う</div>
-                    <div class="text-8xl mb-8 group-hover:rotate-12 transition">🗂️</div>
-                    <h3 class="text-4xl font-bold text-amber-400 mb-6">2. Organize（整理）</h3>
-                    <p class="text-lg mb-6">「いつ・どう使うか」で分類するだけ</p>
-                    <div class="space-y-6 text-base">
-                        <p>PARAの4つだけでほぼ全てをカバー可能</p>
-                        <ul class="space-y-4">
-                            <li>• Projects：今月中に終わりたい具体目標</li>
-                            <li>• Areas：継続的にメンテが必要な人生の領域</li>
-                            <li>• Resources：興味・トピックのストック</li>
-                            <li>• Archives：もう使わないけど捨てたくないもの</li>
-                        </ul>
-                        <p class="text-sm text-zinc-400 mt-6">コツ：週1回「Inboxゼロ」にする習慣をつける</p>
-                    </div>
-                </div>
-
-                <!-- Distill -->
-                <div class="bg-zinc-800 rounded-3xl p-10 hover:bg-zinc-700/80 transition group">
-                    <div class="text-8xl mb-8 group-hover:rotate-12 transition">✂️</div>
-                    <h3 class="text-4xl font-bold text-sky-400 mb-6">3. Distill（凝縮）</h3>
-                    <p class="text-lg mb-6">「未来の自分が一番欲しい形」に加工する</p>
-                    <div class="space-y-6 text-base">
-                        <ol class="list-decimal pl-6 space-y-4">
-                            <li>太字で重要な行を強調</li>
-                            <li>さらに上部に1〜3行の要約を書く</li>
-                            <li>可能なら「一文まとめ（Progressive Summary）」</li>
-                            <li>最後に「自分へのアクション・質問」を追加</li>
-                        </ol>
-                        <div class="tip-box p-6 rounded-2xl mt-6">
-                            例：「この本の核心は『〜』。だから私は来週〜を試す」
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Express -->
-                <div class="bg-zinc-800 rounded-3xl p-10 hover:bg-zinc-700/80 transition group">
-                    <div class="text-8xl mb-8 group-hover:rotate-12 transition">🚀</div>
-                    <h3 class="text-4xl font-bold text-violet-400 mb-6">4. Express（表現）</h3>
-                    <p class="text-lg mb-6">知識は「使って初めて完成」する</p>
-                    <div class="space-y-6 text-base">
-                        <ul class="space-y-4">
-                            <li>• Twitter・note・ブログで1メモから1記事</li>
-                            <li>• 友だちに説明してみる（Teaching is Learning）</li>
-                            <li>• 企画書・プレゼンに再利用</li>
-                            <li>• YouTube台本・ポッドキャスト原稿に</li>
-                        </ul>
-                        <p class="text-sm text-zinc-400 mt-6">最強ループ：Express → 新しいCaptureが生まれる</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PARA 完全解説 -->
-    <section id="para" class="py-28 bg-gradient-to-b from-black to-zinc-950">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="text-center mb-20">
-                <h2 class="section-header text-6xl font-extrabold">PARAメソッド完全マスター</h2>
-                <p class="text-2xl text-zinc-300 mt-6">アクション可能性順に並べた、史上最もシンプルで強力な整理法</p>
-            </div>
-
-            <div class="grid md:grid-cols-4 gap-8">
-                <div class="bg-gradient-to-br from-orange-950 via-orange-900 to-amber-950 rounded-3xl p-10 flex flex-col">
-                    <div class="text-8xl mb-8">🏗️</div>
-                    <h3 class="text-4xl font-extrabold text-orange-300 mb-6">Projects</h3>
-                    <p class="text-orange-100 mb-6 font-medium">「今」終わらせたいゴール付きタスク群</p>
-                    <ul class="space-y-4 text-sm text-orange-50 flex-1">
-                        <li>• ブログ100記事達成</li>
-                        <li>• 副業月10万円</li>
-                        <li>• 英語TOEIC900点</li>
-                        <li>• 引っ越し準備</li>
-                        <li>• 新規事業MVP作成</li>
-                    </ul>
-                    <p class="text-xs text-orange-300 mt-8">目安：1〜12週で終わるもの</p>
-                </div>
-
-                <div class="bg-gradient-to-br from-blue-950 via-blue-900 to-cyan-950 rounded-3xl p-10 flex flex-col">
-                    <div class="text-8xl mb-8">🌱</div>
-                    <h3 class="text-4xl font-extrabold text-blue-300 mb-6">Areas</h3>
-                    <p class="text-blue-100 mb-6 font-medium">「継続的に標準を保つべき」人生の領域</p>
-                    <ul class="space-y-4 text-sm text-blue-50 flex-1">
-                        <li>• 健康・運動</li>
-                        <li>• 家族・人間関係</li>
-                        <li>• 財務・資産管理</li>
-                        <li>• 住環境・家事</li>
-                        <li>• 自己成長・メンタル</li>
-                    </ul>
-                    <p class="text-xs text-blue-300 mt-8">期限なし・標準維持がゴール</p>
-                </div>
-
-                <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 rounded-3xl p-10 flex flex-col">
-                    <div class="text-8xl mb-8">📚</div>
-                    <h3 class="text-4xl font-extrabold text-emerald-300 mb-6">Resources</h3>
-                    <p class="text-emerald-100 mb-6 font-medium">いつか役立つかもしれない興味・トピック</p>
-                    <ul class="space-y-4 text-sm text-emerald-50 flex-1">
-                        <li>• 心理学・行動経済学</li>
-                        <li>• AIツール活用術</li>
-                        <li>• ミニマリズム生活術</li>
-                        <li>• コーヒー・紅茶淹れ方</li>
-                        <li>• インデザインTips</li>
-                    </ul>
-                    <p class="text-xs text-emerald-300 mt-8">責任なし・興味ベース</p>
-                </div>
-
-                <div class="bg-gradient-to-br from-zinc-800 via-zinc-900 to-black rounded-3xl p-10 flex flex-col">
-                    <div class="text-8xl mb-8">📦</div>
-                    <h3 class="text-4xl font-extrabold text-zinc-400 mb-6">Archives</h3>
-                    <p class="text-zinc-300 mb-6 font-medium">完了・休止・古くなったもの全部ここ</p>
-                    <ul class="space-y-4 text-sm text-zinc-300 flex-1">
-                        <li>終了したプロジェクト丸ごと移動</li>
-                        <li>もう担当しなくなったArea</li>
-                        <li>興味が薄れたResource</li>
-                    </ul>
-                    <p class="text-xs text-zinc-500 mt-8">検索可能・でも普段は見ない場所</p>
-                </div>
-            </div>
-
-            <div class="mt-20 bg-zinc-800/70 rounded-3xl p-12 tip-box">
-                <h3 class="text-3xl font-bold text-emerald-300 mb-8 flex items-center gap-4"><i class="fa-solid fa-gears"></i> PARA運用の実践Tips（2026年版）</h3>
-                <div class="grid md:grid-cols-2 gap-10 text-lg">
-                    <div>
-                        <strong>週次メンテナンス</strong>
-                        <ul class="list-disc pl-6 space-y-3 mt-4">
-                            <li>Inboxを0にする（15分以内）</li>
-                            <li>完了プロジェクトをArchivesへ</li>
-                            <li>Areaの標準を見直し</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <strong>移行ルール例</strong>
-                        <ul class="list-disc pl-6 space-y-3 mt-4">
-                            <li>プロジェクト達成 → Archives</li>
-                            <li>プロジェクト長期化 → Areaへ昇格</li>
-                            <li>興味が再燃 → ResourcesからProjectsへ降格</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 知識のつながり（リンクの魔法） -->
-    <section id="graph" class="py-28 bg-zinc-950">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="grid md:grid-cols-12 gap-16 items-start">
-                <div class="md:col-span-5 sticky top-24">
-                    <h2 class="text-6xl font-extrabold leading-tight mb-10">知識は「点」ではなく<br>「ネットワーク」</h2>
-                    <p class="text-xl text-zinc-300 mb-8">
-                        1つのノート（原子ノート）を書き、関連するノートに[[リンク]]を貼るだけ。<br>
-                        すると自動的に「知識の宇宙」が生まれ、新しい発見が連鎖する。
-                    </p>
-                    <div class="bg-zinc-900 rounded-3xl p-10 border border-sky-900 tip-box">
-                        <h3 class="text-3xl font-bold text-sky-300 mb-6">原子ノートとは？</h3>
-                        <ul class="space-y-4 text-lg">
-                            <li>• 1つのテーマ・1つのアイデアに特化</li>
-                            <li>• 200〜500文字程度が理想</li>
-                            <li>• タイトルが具体的（「[[zettelkastenとは]]」より「[[zettelkasten ボトムアップ思考の強み]]」）</li>
-                            <li>• 他のノートへのリンクを積極的に貼る</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="md:col-span-7 bg-zinc-900 rounded-3xl p-12 border border-zinc-800">
-                    <svg id="knowledge-graph" width="100%" height="520" viewBox="0 0 720 520" fill="none">
-                        <defs>
-                            <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
-                                <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#27272a" stroke-width="1"/>
-                            </pattern>
-                        </defs>
-                        <rect width="720" height="520" fill="url(#grid)"/>
-
-                        <g id="center" class="graph-node">
-                            <circle cx="360" cy="260" r="70" fill="#22d3ee" fill-opacity="0.2"/>
-                            <circle cx="360" cy="260" r="50" fill="#67e8f9"/>
-                            <text x="360" y="275" fill="#0f172a" font-size="24" font-weight="bold" text-anchor="middle">第二の脳</text>
-                        </g>
-
-                        <g id="n1" class="graph-node"><circle cx="140" cy="140" r="45" fill="#eab308"/><text x="140" y="150" fill="#1e293b" font-size="18" text-anchor="middle">読書法</text></g>
-                        <g id="n2" class="graph-node"><circle cx="580" cy="120" r="42" fill="#a78bfa"/><text x="580" y="130" fill="#1e293b" font-size="18" text-anchor="middle">AI活用</text></g>
-                        <g id="n3" class="graph-node"><circle cx="180" cy="420" r="48" fill="#f472b6"/><text x="180" y="430" fill="#1e293b" font-size="18" text-anchor="middle">習慣化</text></g>
-                        <g id="n4" class="graph-node"><circle cx="560" cy="400" r="40" fill="#4ade80"/><text x="560" y="410" fill="#1e293b" font-size="18" text-anchor="middle">文章術</text></g>
-
-                        <line x1="360" y1="260" x2="140" y2="140" stroke="#67e8f9" stroke-width="6" class="arrow-line"/>
-                        <line x1="360" y1="260" x2="580" y2="120" stroke="#67e8f9" stroke-width="6" class="arrow-line"/>
-                        <line x1="360" y1="260" x2="180" y2="420" stroke="#67e8f9" stroke-width="6" class="arrow-line"/>
-                        <line x1="360" y1="260" x2="560" y2="400" stroke="#67e8f9" stroke-width="6" class="arrow-line"/>
-                    </svg>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ツール比較（新設） -->
-    <section id="tools" class="py-28 bg-black">
-        <div class="max-w-6xl mx-auto px-6">
-            <h2 class="text-6xl font-extrabold text-center mb-20">2026年おすすめPKMツール比較</h2>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-zinc-800">
-                            <th class="p-6 text-xl">項目</th>
-                            <th class="p-6 text-center text-xl text-emerald-300">Obsidian</th>
-                            <th class="p-6 text-center text-xl text-violet-300">Logseq</th>
-                            <th class="p-6 text-center text-xl text-blue-300">Notion</th>
-                            <th class="p-6 text-center text-xl text-teal-300">その他（Capacitiesなど）</th>
-                        </tr>
-                    </thead>
-                    <tbody class="text-zinc-300">
-                        <tr class="border-b border-zinc-700"><td class="p-6 font-bold">価格</td><td class="p-6 text-center">基本無料</td><td class="p-6 text-center">完全無料・OSS</td><td class="p-6 text-center">無料〜有料</td><td class="p-6 text-center">有料中心</td></tr>
-                        <tr class="border-b border-zinc-700"><td class="p-6 font-bold">データ所有</td><td class="p-6 text-center">ローカルMarkdown</td><td class="p-6 text-center">ローカルMarkdown</td><td class="p-6 text-center">クラウド</td><td class="p-6 text-center">クラウド多め</td></tr>
-                        <tr class="border-b border-zinc-700"><td class="p-6 font-bold">双方向リンク</td><td class="p-6 text-center">◎ 最強</td><td class="p-6 text-center">◎ 最強</td><td class="p-6 text-center">○（有料強化）</td><td class="p-6 text-center">○〜◎</td></tr>
-                        <tr class="border-b border-zinc-700"><td class="p-6 font-bold">グラフビュー</td><td class="p-6 text-center">◎ 美しい</td><td class="p-6 text-center">◎ ブロック単位</td><td class="p-6 text-center">△ 弱め</td><td class="p-6 text-center">○〜◎</td></tr>
-                        <tr class="border-b border-zinc-700"><td class="p-6 font-bold">アウトライン思考</td><td class="p-6 text-center">○（プラグイン）</td><td class="p-6 text-center">◎ ネイティブ最強</td><td class="p-6 text-center">△</td><td class="p-6 text-center">○</td></tr>
-                        <tr class="border-b border-zinc-700"><td class="p-6 font-bold">データベース</td><td class="p-6 text-center">○（Dataview）</td><td class="p-6 text-center">○（クエリ）</td><td class="p-6 text-center">◎ 最強</td><td class="p-6 text-center">◎</td></tr>
-                        <tr><td class="p-6 font-bold">おすすめの人</td><td class="p-6 text-center">カスタマイズ好き・オフライン重視</td><td class="p-6 text-center">アウトライナー・タスク管理重視</td><td class="p-6 text-center">チーム・ビジュアル重視</td><td class="p-6 text-center">新しいUI・AI統合を求める人</td></tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="mt-16 text-center text-zinc-400 text-lg">
-                初心者なら「Obsidian」か「Logseq」から始めるのが鉄板（2026年現在）
-            </div>
-        </div>
-    </section>
-
-    <!-- 30日チャレンジ -->
-    <section id="start" class="py-28 bg-gradient-to-b from-emerald-950 to-black">
-        <div class="max-w-5xl mx-auto px-6 text-center">
-            <h2 class="text-6xl font-extrabold mb-12">今日から始める「30日第二の脳チャレンジ」</h2>
-
-            <div class="bg-zinc-900/70 rounded-3xl p-16 space-y-16 border border-emerald-900">
-                <div class="grid md:grid-cols-3 gap-12">
-                    <div class="space-y-6">
-                        <div class="text-7xl font-mono text-emerald-400">Week 1</div>
-                        <h3 class="text-3xl font-bold">習慣化フェーズ</h3>
-                        <ul class="space-y-4 text-left text-lg">
-                            <li>• 毎日1〜3メモ書く（量より継続）</li>
-                            <li>• 思いついたら即スマホにメモ</li>
-                            <li>• ツールはシンプルなものでOK</li>
-                        </ul>
-                    </div>
-
-                    <div class="space-y-6">
-                        <div class="text-7xl font-mono text-emerald-400">Week 2-3</div>
-                        <h3 class="text-3xl font-bold">リンク＆PARA導入</h3>
-                        <ul class="space-y-4 text-left text-lg">
-                            <li>• [[ ]] で過去メモにリンクしてみる</li>
-                            <li>• Inbox → PARAの4フォルダに振り分け</li>
-                            <li>• 週1回「凝縮」作業を10分</li>
-                        </ul>
-                    </div>
-
-                    <div class="space-y-6">
-                        <div class="text-7xl font-mono text-emerald-400">Week 4</div>
-                        <h3 class="text-3xl font-bold">アウトプット開始</h3>
-                        <ul class="space-y-4 text-left text-lg">
-                            <li>• 1つのメモからTwitter・note記事を書く</li>
-                            <li>• グラフビューを見て感動する</li>
-                            <li>• 次の30日の目標を立てる</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="pt-12 border-t border-zinc-700">
-                    <h3 class="text-3xl font-bold mb-8">よくある壁と対処法</h3>
-                    <div class="grid md:grid-cols-2 gap-10 text-left">
-                        <div class="bg-zinc-800 p-8 rounded-2xl">
-                            <strong>「何を書けばいいかわからない」</strong>
-                            <p class="mt-4">→ 「今日学んだこと1つ」「今日ムカついたこと」「明日試したいこと」の3つから始める</p>
-                        </div>
-                        <div class="bg-zinc-800 p-8 rounded-2xl">
-                            <strong>「整理が追いつかない」</strong>
-                            <p class="mt-4">→ 週に1回だけ「Inbox掃除デー」を作る。完璧主義は敵</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <p class="mt-20 text-2xl text-emerald-300 font-medium">
-                30日後、あなたの頭の中は確実に変わっています。
+<body>
+    <div class="container">
+        <!-- ヘッダー -->
+        <div class="header">
+            <h1>📚 PKM完全ガイド</h1>
+            <p class="subtitle">
+                Personal Knowledge Management - あなたの「第二の脳」を構築し、<br>
+                情報を知識に、知識を知恵に変える実践的なシステムです
             </p>
         </div>
-    </section>
 
-    <!-- フッター -->
-    <footer class="py-20 bg-black border-t border-zinc-800 text-center text-zinc-500">
-        <p class="text-lg">あなたの知識の庭が、美しく育ちますように 🌿✨</p>
-        <p class="mt-4 text-sm">2026年3月 しげ@AIと紡ぐ言葉のマエストロ 監修版</p>
-    </footer>
+        <div class="content">
+            <!-- PKMとは何か -->
+            <section class="section">
+                <h2 class="section-title">PKMとは何か？</h2>
+                <div class="intro-text">
+                    <p><strong>PKM（Personal Knowledge Management：個人のナレッジマネジメント）</strong>とは、私たちが日々接する膨大な情報を体系的に収集・整理・活用し、自分だけの知識体系を構築していく実践的な手法です。</p>
+                    <p style="margin-top: 20px;">現代社会では毎日大量の情報に触れますが、その多くは記憶から消え去ってしまいます。PKMは、この貴重な知識を「第二の脳（Second Brain）」として外部に保存し、必要な時にいつでも取り出せるようにする仕組みです。単なるメモやノート術とは異なり、PKMは知識同士を有機的につなげ、新しい洞察や創造性を生み出すことを目指します。</p>
+                </div>
 
+                <!-- 統計情報 -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">80%</div>
+                        <div class="stat-label">学んだ情報が<br>24時間で忘却</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3×</div>
+                        <div class="stat-label">PKM実践者の<br>生産性向上率</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">65%</div>
+                        <div class="stat-label">知識労働者が<br>情報検索に費やす時間</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5年</div>
+                        <div class="stat-label">蓄積された知識が<br>真の資産となる期間</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 知識の5つの階層 -->
+            <section class="section">
+                <h2 class="section-title">知識の5つの階層</h2>
+                <div class="intro-text">
+                    <p>PKMでは、情報を単に保存するだけでなく、その価値を段階的に高めていきます。生のデータから始まり、最終的には自分独自の知恵へと昇華させていく過程を理解することが重要です。</p>
+                </div>
+
+                <div class="knowledge-pyramid">
+                    <div class="pyramid-level">
+                        <div class="level-header">
+                            <span class="level-number">1</span>
+                            <h3 class="level-title">データ（Data）</h3>
+                        </div>
+                        <div class="level-description">
+                            生の事実や数字、断片的な情報です。それ単体では意味を持ちませんが、すべての知識の出発点となります。メモやクリップした記事、スクリーンショットなどがこれに当たります。
+                        </div>
+                        <div class="level-example">
+                            <strong>例：</strong>「2024年の世界人口は80億人」「明日の会議は14時から」
+                        </div>
+                    </div>
+
+                    <div class="pyramid-level">
+                        <div class="level-header">
+                            <span class="level-number">2</span>
+                            <h3 class="level-title">情報（Information）</h3>
+                        </div>
+                        <div class="level-description">
+                            データに文脈や意味が加わった状態です。「なぜ」「どのように」といった問いに答えられるレベルです。データを整理し、関連付けることで情報となります。
+                        </div>
+                        <div class="level-example">
+                            <strong>例：</strong>「世界人口は過去50年で2倍になり、資源問題が深刻化している」
+                        </div>
+                    </div>
+
+                    <div class="pyramid-level">
+                        <div class="level-header">
+                            <span class="level-number">3</span>
+                            <h3 class="level-title">知識（Knowledge）</h3>
+                        </div>
+                        <div class="level-description">
+                            情報を理解し、自分の言葉で説明できる状態です。複数の情報源を統合し、パターンや原則を見出しています。この段階で初めて「知っている」と言えます。
+                        </div>
+                        <div class="level-example">
+                            <strong>例：</strong>「人口増加は食料・水・エネルギー問題を引き起こし、持続可能な開発が必要」
+                        </div>
+                    </div>
+
+                    <div class="pyramid-level">
+                        <div class="level-header">
+                            <span class="level-number">4</span>
+                            <h3 class="level-title">洞察（Insight）</h3>
+                        </div>
+                        <div class="level-description">
+                            知識から新しい気づきや発見を得た状態です。異なる分野の知識を結びつけ、独自の視点を持つことができます。創造性が発揮される段階です。
+                        </div>
+                        <div class="level-example">
+                            <strong>例：</strong>「人口問題の解決には、技術革新だけでなく文化的価値観の変革も必要だ」
+                        </div>
+                    </div>
+
+                    <div class="pyramid-level">
+                        <div class="level-header">
+                            <span class="level-number">5</span>
+                            <h3 class="level-title">知恵（Wisdom）</h3>
+                        </div>
+                        <div class="level-description">
+                            洞察を実践に活かし、適切な判断ができる最高レベルです。経験と知識が統合され、状況に応じた最善の行動を選択できます。これがPKMの最終目標です。
+                        </div>
+                        <div class="level-example">
+                            <strong>例：</strong>「自分のライフスタイルを見直し、持続可能な消費行動を実践し、周囲にも影響を与える」
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CODEメソッド -->
+            <section class="section">
+                <h2 class="section-title">CODEメソッド - PKMの4つのプロセス</h2>
+                <div class="intro-text">
+                    <p>PKMの実践には、確立されたフレームワークを使用することが重要です。<strong>CODEメソッド</strong>（Tiago Forte氏提唱）は、情報を価値ある知識に変換する4つのステップを提供します。これは「情報の庭づくり」とも例えられ、種（情報）を植え、育て、収穫するプロセスです。</p>
+                </div>
+
+                <div class="code-process">
+                    <div class="code-card capture">
+                        <div class="code-icon">📥</div>
+                        <h3 class="code-title">1. 収集 (Capture)</h3>
+                        <p class="code-description">
+                            心に響いたこと、気になった情報をすべて一時保管場所に放り込みます。この段階では判断せず、脳のメモリを解放することが目的です。
+                        </p>
+                        <div class="example-box">
+                            <div class="example-title">具体例</div>
+                            <div class="example-list">
+                                • Twitterのブックマーク<br>
+                                • 読書中のハイライト<br>
+                                • ふと思いついたアイデアのボイスメモ<br>
+                                • Web記事のクリップ
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-card organize">
+                        <div class="code-icon">🗂️</div>
+                        <h3 class="code-title">2. 整理 (Organize)</h3>
+                        <p class="code-description">
+                            集めた情報を「どこで使うか（プロジェクト）」に基づいて分類します。「情報の種類」ではなく「行動」に紐付けるのがコツです。
+                        </p>
+                        <div class="example-box">
+                            <div class="example-title">具体例</div>
+                            <div class="example-list">
+                                • 「次の会議資料」フォルダへ移動<br>
+                                • 「ブログ記事のネタ帳」へ転記<br>
+                                • 「夏休みの旅行計画」ページにリンクを貼る<br>
+                                • PARAメソッドの活用
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-card distill">
+                        <div class="code-icon">⚗️</div>
+                        <h3 class="code-title">3. 蒸留 (Distill)</h3>
+                        <p class="code-description">
+                            情報の本質を抽出します。長い文章を要約し、自分の言葉で言い換えます。未来の自分が一目で理解できるようにエッセンスを凝縮します。
+                        </p>
+                        <div class="example-box">
+                            <div class="example-title">具体例</div>
+                            <div class="example-list">
+                                • 重要な箇所を太字にする<br>
+                                • 記事の結論を3行でまとめる<br>
+                                • プログレッシブ・サマライゼーション<br>
+                                • 「なぜこれが重要か？」をコメント追記
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-card express">
+                        <div class="code-icon">🚀</div>
+                        <h3 class="code-title">4. 表現 (Express)</h3>
+                        <p class="code-description">
+                            蓄積した知識を組み合わせて、成果物としてアウトプットします。知識は使って初めて価値を持ちます。ここがPKMのゴールです。
+                        </p>
+                        <div class="example-box">
+                            <div class="example-title">具体例</div>
+                            <div class="example-list">
+                                • ブログ記事やSNSの投稿を作成<br>
+                                • 企画書を完成させる<br>
+                                • 問題を解決する<br>
+                                • 誰かにアドバイスをする
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 実践ワークフロー -->
+            <section class="section">
+                <h2 class="section-title">PKM実践の具体的ワークフロー</h2>
+                <div class="intro-text">
+                    <p>理論を理解したら、次は実践です。以下のワークフローは、初心者でも今日から始められる具体的なステップです。完璧を目指す必要はありません。小さく始めて、徐々に自分に合った方法を見つけていきましょう。</p>
+                </div>
+
+                <div class="workflow">
+                    <div class="workflow-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>インボックスを作る</h3>
+                            <p>まず、すべての情報を一時的に集める「受信箱」を用意します。スマホのメモアプリ、ノート、専用フォルダなど、何でも構いません。重要なのは、思いついたことをすぐに記録できる場所があることです。完璧な整理は後回しにして、とにかく取りこぼさないことを優先しましょう。</p>
+                        </div>
+                    </div>
+
+                    <div class="workflow-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>毎日のキャプチャー習慣</h3>
+                            <p>読書中、会話中、思考中に「これは重要だ」と感じたら、すぐにインボックスに記録します。完全な文章である必要はありません。キーワードや断片的なメモで十分です。大切なのは、その瞬間の気づきを逃さないことです。1日5〜10個のメモを目標にすると良いでしょう。</p>
+                        </div>
+                    </div>
+
+                    <div class="workflow-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>週次レビュー（処理と整理）</h3>
+                            <p>週に一度、30分〜1時間かけてインボックスを整理します。各メモを見直し、「これは本当に価値があるか？」と自問します。価値があるものは自分の言葉で書き直し、適切なカテゴリに分類します。価値が低いものは削除して構いません。この取捨選択が知識の質を高めます。</p>
+                        </div>
+                    </div>
+
+                    <div class="workflow-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>リンクとタグ付け</h3>
+                            <p>整理したノートに、関連する他のノートへのリンクを追加します。「これは以前学んだあの概念と関係がある」という気づきが重要です。また、複数のカテゴリにまたがるテーマにはタグを付けます。このネットワーク構造が、後の創造的な発見につながります。</p>
+                        </div>
+                    </div>
+
+                    <div class="workflow-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>月次レビュー（統合と創造）</h3>
+                            <p>月に一度、蓄積された知識を俯瞰します。特定のテーマについて集まったノートを読み返し、そこから見えてくるパターンや洞察をまとめます。これが新しいブログ記事、プレゼンテーション、プロジェクトのアイデアになります。知識が資産として機能し始める瞬間です。</p>
+                        </div>
+                    </div>
+
+                    <div class="workflow-step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <h3>アウトプットと共有</h3>
+                            <p>得た洞察を外部に発信します。ブログ記事、SNS投稿、プレゼンテーション、同僚との会話など、形式は問いません。アウトプットすることで理解が深まり、他者からのフィードバックでさらに知識が洗練されます。これがPKMサイクルを完成させ、次の学びへとつながります。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 主要ツール比較 -->
+            <section class="section">
+                <h2 class="section-title">PKMツール比較</h2>
+                <div class="intro-text">
+                    <p>PKMを実践するためのツールは数多く存在します。それぞれに特徴があり、使用目的や個人の好みによって最適なツールは異なります。重要なのは、ツールに使われるのではなく、ツールを使いこなすことです。まずは一つのツールを深く使い込み、自分のワークフローを確立してから、必要に応じて他のツールを追加していくことをお勧めします。</p>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <h3>📝 Obsidian</h3>
+                        <p>ローカル保存型のマークダウンエディタで、知識のネットワーク構築に最適です。プライバシー重視で、プラグインによる拡張性が高いのが特徴です。</p>
+                        <div class="tool-features">
+                            <div class="feature-item">完全オフライン動作</div>
+                            <div class="feature-item">双方向リンク機能</div>
+                            <div class="feature-item">グラフビューで知識を可視化</div>
+                            <div class="feature-item">豊富なプラグイン</div>
+                            <div class="feature-item">無料で全機能利用可能</div>
+                        </div>
+                    </div>
+
+                    <div class="tool-card">
+                        <h3>🌐 Notion</h3>
+                        <p>オールインワン型のワークスペースで、データベース機能が強力です。チーム協業にも対応し、美しいUIで直感的に使えます。</p>
+                        <div class="tool-features">
+                            <div class="feature-item">柔軟なデータベース</div>
+                            <div class="feature-item">テンプレート豊富</div>
+                            <div class="feature-item">マルチデバイス同期</div>
+                            <div class="feature-item">チーム共有機能</div>
+                            <div class="feature-item">Webクリップ機能</div>
+                        </div>
+                    </div>
+
+                    <div class="tool-card">
+                        <h3>🧠 Roam Research</h3>
+                        <p>双方向リンクとデイリーノートを中心とした設計で、思考の流れを自然に記録できます。研究者や作家に人気です。</p>
+                        <div class="tool-features">
+                            <div class="feature-item">ブロックレベルのリンク</div>
+                            <div class="feature-item">デイリーノート機能</div>
+                            <div class="feature-item">バックリンク表示</div>
+                            <div class="feature-item">階層構造とネットワーク</div>
+                            <div class="feature-item">リアルタイム同期</div>
+                        </div>
+                    </div>
+
+                    <div class="tool-card">
+                        <h3>📚 Logseq</h3>
+                        <p>Obsidianに似たオープンソースツールで、アウトライナー形式が特徴です。プライバシー重視で、完全無料で使えます。</p>
+                        <div class="tool-features">
+                            <div class="feature-item">オープンソース</div>
+                            <div class="feature-item">アウトライナー形式</div>
+                            <div class="feature-item">双方向リンク</div>
+                            <div class="feature-item">ローカル保存</div>
+                            <div class="feature-item">ジャーナル機能</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3ヶ月習慣化プラン -->
+            <section class="section">
+                <h2 class="section-title">3ヶ月で習慣化する実装プラン</h2>
+                <div class="intro-text">
+                    <p>PKMは一朝一夕には身につきません。しかし、計画的に進めれば3ヶ月で確実に習慣化できます。以下のタイムラインに沿って、段階的に取り組んでいきましょう。</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>第1週：ツール選択と環境構築</h4>
+                            <p>自分に合いそうなPKMツールを2〜3個試してみます。無料版で十分なので、実際に触って使い心地を確認しましょう。最終的に1つに絞り、基本的な設定を完了させます。この段階では完璧を目指さず、まずは使い始めることが重要です。</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>第2〜4週：収集習慣の確立</h4>
+                            <p>とにかく気になったことをメモする習慣をつけます。1日5個以上のメモを目標にしましょう。整理は後回しで構いません。スマホのウィジェットやショートカットを設定し、思いついたらすぐメモできる環境を整えます。</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>第5〜8週：整理とレビューの導入</h4>
+                            <p>週に一度、30分のレビュー時間を設けます。溜まったメモを見直し、重要なものを自分の言葉で書き直します。この時期から、簡単なカテゴリ分けやタグ付けを始めましょう。完璧な分類は不要です。</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>第9〜12週：リンクとアウトプット</h4>
+                            <p>ノート間のリンクを意識的に作り始めます。「これは以前のあのノートと関係がある」という気づきを大切にしましょう。また、月に1回は蓄積した知識を元にブログ記事やプレゼンを作成します。アウトプットすることで理解が深まります。</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>3ヶ月後：習慣化の達成</h4>
+                            <p>この段階で、PKMが日常の一部になっているはずです。自然とメモを取り、週次レビューが習慣になり、知識のネットワークが育ち始めています。ここからが本当のPKMの始まりです。自分のスタイルをさらに洗練させていきましょう。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ベストプラクティス -->
+            <section class="section">
+                <h2 class="section-title">成功するためのベストプラクティス</h2>
+                <div class="intro-text">
+                    <p>PKMを継続し、真の価値を引き出すためには、いくつかの重要な原則があります。これらは多くの実践者が試行錯誤の末にたどり着いた知恵です。</p>
+                </div>
+
+                <div class="best-practices">
+                    <div class="practice-card">
+                        <div class="practice-icon">🎯</div>
+                        <h4>シンプルに始める</h4>
+                        <p>最初から複雑なシステムを作ろうとせず、基本的な収集と整理から始めましょう。必要に応じて徐々に拡張していくのが成功の秘訣です。</p>
+                    </div>
+
+                    <div class="practice-card">
+                        <div class="practice-icon">⏰</div>
+                        <h4>毎日の習慣にする</h4>
+                        <p>1日10分でも良いので、毎日PKMに触れる時間を作りましょう。習慣化することで、自然と知識が蓄積されていきます。</p>
+                    </div>
+
+                    <div class="practice-card">
+                        <div class="practice-icon">✏️</div>
+                        <h4>自分の言葉で書く</h4>
+                        <p>コピー&ペーストではなく、必ず自分の言葉で要約しましょう。これが理解を深め、記憶に定着させる鍵です。</p>
+                    </div>
+
+                    <div class="practice-card">
+                        <div class="practice-icon">🔗</div>
+                        <h4>リンクを積極的に作る</h4>
+                        <p>新しいノートを作るたびに、関連する既存のノートとリンクさせましょう。このネットワークが知識の価値を高めます。</p>
+                    </div>
+
+                    <div class="practice-card">
+                        <div class="practice-icon">🗑️</div>
+                        <h4>定期的に削除する</h4>
+                        <p>すべてを残そうとせず、価値の低い情報は削除しましょう。質の高い知識だけを残すことが重要です。</p>
+                    </div>
+
+                    <div class="practice-card">
+                        <div class="practice-icon">📤</div>
+                        <h4>アウトプットを優先</h4>
+                        <p>インプットだけでなく、定期的にアウトプットしましょう。ブログ、プレゼン、会話など、形式は問いません。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- よくある失敗と対策 -->
+            <section class="section">
+                <div class="tips-section">
+                    <h3>よくある失敗と対策</h3>
+                    
+                    <div class="tip-item">
+                        <strong>失敗1：完璧主義に陥る</strong>
+                        完璧なシステムを作ろうとして、整理だけに時間を使ってしまいます。対策：まずは「動くシステム」を作り、使いながら改善していきましょう。80%の完成度で十分です。
+                    </div>
+
+                    <div class="tip-item">
+                        <strong>失敗2：ツールを頻繁に変える</strong>
+                        「もっと良いツールがあるはず」と次々に乗り換えてしまいます。対策：最初の3ヶ月は1つのツールに集中しましょう。ツールより習慣が重要です。
+                    </div>
+
+                    <div class="tip-item">
+                        <strong>失敗3：インプットばかりでアウトプットしない</strong>
+                        情報を集めるだけで満足してしまいます。対策：月に1回は必ずアウトプットする機会を作りましょう。ブログ、プレゼン、友人との会話でも構いません。
+                    </div>
+
+                    <div class="tip-item">
+                        <strong>失敗4：レビューをサボる</strong>
+                        忙しくて週次・月次レビューをスキップしてしまいます。対策：カレンダーにレビュー時間をブロックし、最優先事項として扱いましょう。30分でも効果があります。
+                    </div>
+
+                    <div class="tip-item">
+                        <strong>失敗5：他人と比較する</strong>
+                        SNSで見る他人の美しいシステムと比較して落ち込みます。対策：PKMは個人的なものです。他人のやり方は参考程度にして、自分のペースで進めましょう。
+                    </div>
+                </div>
+            </section>
+
+            <!-- 今日から始める3つのアクション -->
+            <section class="section">
+                <h2 class="section-title">今日から始める3つのアクション</h2>
+                <div class="action-cards">
+                    <div class="action-card">
+                        <h4>🚀 アクション1：ツールを1つ選ぶ</h4>
+                        <p>今日中に、紹介したツールの中から1つを選んで登録しましょう。迷ったらObsidian（無料・オフライン）かNotion（無料版あり・クラウド）がおすすめです。</p>
+                    </div>
+
+                    <div class="action-card">
+                        <h4>📝 アクション2：最初の10個のメモを取る</h4>
+                        <p>今日から1週間で、10個のメモを取ることを目標にしましょう。読んだ記事、会話の内容、思いついたアイデア、何でも構いません。</p>
+                    </div>
+
+                    <div class="action-card">
+                        <h4>⏰ アクション3：週次レビューの時間を予約する</h4>
+                        <p>カレンダーに毎週30分の「PKMレビュー」時間をブロックしましょう。日曜の夜や金曜の午後など、自分が集中できる時間帯を選びます。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 最終メッセージ -->
+            <section class="section">
+                <h2 class="section-title">PKMで人生が変わる</h2>
+                <div class="intro-text">
+                    <p>PKMは単なるノート術ではありません。それは、自分の思考を外部化し、知識を資産として蓄積し、創造性を高める人生の技術です。最初は面倒に感じるかもしれませんが、3ヶ月、6ヶ月、1年と続けていくうちに、その価値を実感するはずです。</p>
+                    <p style="margin-top: 20px;">あなたが今日学んだこと、明日経験すること、来週読む本の内容。それらすべてが、将来のあなたを形作る貴重な資産です。PKMは、その資産を守り、育て、活用するための最良の方法なのです。</p>
+                    <p style="margin-top: 20px;"><strong>完璧を目指さず、小さく始めましょう。今日の一歩が、5年後の大きな差となって表れます。</strong>あなたのPKMジャーニーが、実り多いものになることを願っています。</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- フッター -->
+        <div class="footer">
+            <p><strong>PKM（Personal Knowledge Management）</strong></p>
+            <p>あなたの知識は、あなたの最大の資産です</p>
+            <p style="margin-top: 20px; font-size: 0.9em;">このガイドが、あなたの学びと成長の旅に役立つことを願っています</p>
+        </div>
+    </div>
 </body>
 </html>
